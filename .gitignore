@@ -1,0 +1,43 @@
+# Rust build artifacts
+target/
+Cargo.lock
+
+# eBPF generated files
+*.bpf.o
+*.skel.h
+*.skel.rs
+src/bpf/.output/
+
+# Flame graph output
+*.svg
+*.folded
+*.collapsed
+
+# Data files
+*.csv
+*.json
+*.hdr
+
+# Profiling output
+profiles/
+flamegraphs/
+report*.html
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+logs/

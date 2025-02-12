@@ -1,0 +1,42 @@
+[package]
+name = "latency-profiler"
+version = "0.1.0"
+edition = "2021"
+description = "A tool for measuring and visualizing end-to-end latency in distributed trading systems using eBPF and flame graphs"
+authors = ["Alexei Volkov <avolkov@fastmail.fm>"]
+license = "MIT"
+repository = "https://github.com/avolkov-II/latency-profiler"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive", "env"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+csv = "1.3"
+nix = { version = "0.28", features = ["signal", "time"] }
+libbpf-sys = "1.4"
+libbpf-cargo = { version = "0.23", optional = true }
+parking_lot = "0.12"
+crossbeam = "0.8"
+memmap2 = "0.9"
+hdrhistogram = "7.5"
+plotters = { version = "0.3", default-features = false, features = ["svg_backend", "line_series"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+libc = "0.2"
+byteorder = "1.5"
+
+[build-dependencies]
+libbpf-cargo = "0.23"
+
+[features]
+default = []
+ebpf = ["dep:libbpf-cargo"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
